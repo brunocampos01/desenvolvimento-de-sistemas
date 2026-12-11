@@ -9,10 +9,12 @@
 | [JDK](https://adoptium.net/) + [Android Studio](https://developer.android.com/studio) | 17 / Koala+ | `trabalho-app_android/` (Gradle 8.7 via wrapper) |
 | [IntelliJ IDEA](https://www.jetbrains.com/idea/download/)               | 2020.1+      | `application_server/`          |
 | [WildFly](https://www.wildfly.org/)                                     | 25.0.1.Final | `application_server/`          |
+| [MySQL](https://www.mysql.com/)                                         | 5.7          | JDBC (link externo)            |
 
 ### Conteúdos
 - [Criar um servidor de aplicação JBoss](application_server/)
 - [Aplicação Android - Próximos filmes](trabalho-app_android/)
+- [Conexão com banco de dados - JDBC](https://github.com/brunocampos01/becoming-an-expert-data/tree/e4e71fa824614d95aaf37b164c33e3815463f08e/storage/database-cookbook/relational) (arquivado)
 - [Interfaces gráficas - GUI](gui/)
 - [Serialização e arquivos de texto](serialization/)
 - [Exceptions](handle_exceptions/)
