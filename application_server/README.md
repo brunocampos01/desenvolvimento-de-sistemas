@@ -1,30 +1,25 @@
 # Criação de um Servidor de Aplicação
 
-1. Faça o download da versão Java EE no WildFly
+1. Faça o download do WildFly (Jakarta EE)
 ```bash
-wget https://download.jboss.org/wildfly/17.0.1.Final/wildfly-17.0.1.Final.zip
+wget https://github.com/wildfly/wildfly/releases/download/25.0.1.Final/wildfly-25.0.1.Final.zip
 ```
 
 2. Descompacte
 ```bash
-unzip wildfly-17.0.1.Final.zip
+unzip wildfly-25.0.1.Final.zip
 ```
 
-3. Clique em `Add Configuration`
+3. No IntelliJ IDEA, clique em `Add Configuration`
 
-<img src="../imagens/intelijj_add_config.png"  align="center" height=auto width=90%/>
-
-
-4. Clique no menu esquerdo em `JBoss Server > Unnamed`
-
-<img src="../imagens/config_jboss.png"  align="center" height=auto width=90%/>
+<img src="../imagens/intellij_add_config.png" align="center" height=auto width=90%/>
 
 
-5. Selecione o servidor
+4. No menu esquerdo, clique em `JBoss Server > Local` e selecione a pasta do WildFly descompactada no passo 2
 
-<img src="../imagens/config_jboss.png"  align="center" height=auto width=90%/>
+<img src="../imagens/config_jboss.png" align="center" height=auto width=90%/>
 
 
-6. Renomei a aplicação, selecione a versão do java, na aba deplyment, selecione o war (artefato) e por fim clique em apply e ok.
+5. Renomeie a configuração, selecione a versão do Java e, na aba `Deployment`, selecione o artefato `.war`. Por fim, clique em `Apply` e `OK`.
 
-<img src="../imagens/configs_jboss.png"  align="center" height=auto width=90%/>
+<img src="../imagens/configs_jboss.png" align="center" height=auto width=90%/>

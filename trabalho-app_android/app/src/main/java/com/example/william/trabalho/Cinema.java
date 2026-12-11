@@ -1,48 +1,48 @@
 package com.example.william.trabalho;
 
+import java.util.Arrays;
+import java.util.Collections;
+import java.util.List;
 
-public class Cinema {
+/** A cinema in Florianópolis, with the coordinates shown on the map. */
+public final class Cinema {
 
-    private String nome;
-    private String localizacao;
+    // Approximate coordinates of each shopping mall.
+    private static final List<Cinema> TODOS = Collections.unmodifiableList(Arrays.asList(
+            new Cinema("Cinesystem", "Shopping Iguatemi", -27.5868, -48.5137),
+            new Cinema("Cinemark", "Floripa Shopping", -27.5513, -48.4983),
+            new Cinema("Cinespaço", "Beiramar Shopping", -27.5866, -48.5455)
+    ));
 
-    public static Cinema createCinema(){
-        Cinema cinema = new Cinema();
-        cinema.setLocalizacao("Iguatemi");
-        cinema.setNome("Cinesystem");
+    private final String nome;
+    private final String localizacao;
+    private final double latitude;
+    private final double longitude;
 
-        return cinema;
+    public Cinema(String nome, String localizacao, double latitude, double longitude) {
+        this.nome = nome;
+        this.localizacao = localizacao;
+        this.latitude = latitude;
+        this.longitude = longitude;
     }
 
-    public static Cinema createCinema2(){
-        Cinema cinema = new Cinema();
-        cinema.setLocalizacao("Floripa Shopping");
-        cinema.setNome("Cinemark");
-        return cinema;
+    public static List<Cinema> todos() {
+        return TODOS;
     }
-
-    public static Cinema createCinema3(){
-        Cinema cinema = new Cinema();
-        cinema.setLocalizacao("Beira Mar");
-        cinema.setNome("Cinespaço");
-        return cinema;
-    }
-
-
 
     public String getNome() {
         return nome;
-    }
-
-    public void setNome(String nome) {
-        this.nome = nome;
     }
 
     public String getLocalizacao() {
         return localizacao;
     }
 
-    public void setLocalizacao(String localizacao) {
-        this.localizacao = localizacao;
+    public double getLatitude() {
+        return latitude;
+    }
+
+    public double getLongitude() {
+        return longitude;
     }
 }

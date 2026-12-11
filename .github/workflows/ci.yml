@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  java-exercises:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Compile exercises (warnings as errors)
+        run: |
+          javac -encoding UTF-8 -Xlint:all -Werror -d out/gui gui/*.java
+          javac -encoding UTF-8 -Xlint:all -Werror -d out/ex handle_exceptions/*.java
+          javac -encoding UTF-8 -Xlint:all -Werror -d out/ser -sourcepath serialization/src serialization/src/*/*.java
+      - name: Run non-GUI exercises
+        working-directory: out
+        run: |
+          java -cp ex TryCatch
+          java -cp ex TryCatchFinally
+          java -cp ser salvandoEmArquivoDeTexto.Main
+          java -cp ser serializacao.SerializadorEDesserializador
+
+  android:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: trabalho-app_android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Unit tests and debug build
+        run: ./gradlew --no-daemon test assembleDebug

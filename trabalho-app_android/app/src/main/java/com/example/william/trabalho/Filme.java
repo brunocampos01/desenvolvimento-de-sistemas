@@ -1,8 +1,8 @@
 package com.example.william.trabalho;
 
-/**
- * Created by william on 14/06/17.
- */
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 
 public class Filme {
 
@@ -17,6 +17,30 @@ public class Filme {
     private String trailer;
     private boolean favorito;
 
+    public Filme(String titulo, boolean favorito) {
+        this.titulo = titulo;
+        this.favorito = favorito;
+    }
+
+    /** Sample data until the app loads real movies. */
+    public static List<Filme> exemplos() {
+        return Arrays.asList(
+                new Filme("Filme 1", true),
+                new Filme("Filme 2", false),
+                new Filme("Filme 3", true),
+                new Filme("Filme 4", true)
+        );
+    }
+
+    public static List<Filme> favoritos(List<Filme> filmes) {
+        List<Filme> favoritos = new ArrayList<>();
+        for (Filme filme : filmes) {
+            if (filme.isFavorito()) {
+                favoritos.add(filme);
+            }
+        }
+        return favoritos;
+    }
 
     public boolean isFavorito() {
         return favorito;

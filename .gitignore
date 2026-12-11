@@ -1,4 +1,4 @@
-# Log file
+# Logs
 *.log
 
 # BlueJ files
@@ -7,7 +7,8 @@
 # Mobile Tools for Java (J2ME)
 .mtj.tmp/
 
-# Package Files #
+# Package files
+*.class
 *.jar
 *.war
 *.nar
@@ -15,43 +16,38 @@
 *.zip
 *.tar.gz
 *.rar
+!gradle-wrapper.jar
 
-# virtual machine crash logs, see http://www.java.com/en/download/help/error_hotspot.xml
+# Virtual machine crash logs
 hs_err_pid*
 
-# Java
-*.class
-*.jar
-*.war
-*.ear
+# Files created when running the serialization exercises
+arquivoDeTexto.txt
+*.ser
 
 # Eclipse
 .project
 .classpath
 .settings
 
-# Idea
-.idea
+# IntelliJ IDEA
+.idea/
 *.iml
 *.iws
 *.ipr
+
+# VS Code
+.vscode/
 
 # OS
 Thumbs.db
 .DS_Store
 
-# Gradle
+# Gradle / Maven
 .gradle
-!gradle-wrapper.jar
-
-# Maven
 target
 
-# Build
+# Build output
 out
 build
-bin/*
-
-# IDEs and editors
-.vscode/*
-.idea/*
+bin/

@@ -2,58 +2,56 @@ package serializacao;
 
 import java.io.Serializable;
 
-public class Personagem implements Serializable
-{
-   private int account;
-   private String firstName;
-   private String lastName;
-   private double balance;
+public class Personagem implements Serializable {
+	// versão da classe: deve mudar se os campos mudarem de forma incompatível
+	private static final long serialVersionUID = 1L;
 
-   // set  
-   public void setAccount( int acct )
-   {
-      account = acct;
-   }
+	private String nome;
+	private String classe;
+	private int nivel;
+	private double vida;
 
-   // get
-   public int getAccount() 
-   { 
-      return account; 
-   }
-   
-   // set  
-   public void setFirstName( String first )
-   {
-      firstName = first;
-   }
+	public Personagem(String nome, String classe, int nivel, double vida) {
+		this.nome = nome;
+		this.classe = classe;
+		this.nivel = nivel;
+		this.vida = vida;
+	}
 
-   // get
-   public String getFirstName() 
-   { 
-      return firstName; 
-   }
-   
-   // set 
-   public void setLastName( String last )
-   {
-      lastName = last;
-   }
+	public String getNome() {
+		return nome;
+	}
 
-   // get 
-   public String getLastName() 
-   {
-      return lastName; 
-   }
-   
-   // set
-   public void setBalance( double bal )
-   {
-      balance = bal;
-   }
+	public void setNome(String nome) {
+		this.nome = nome;
+	}
 
-   // get
-   public double getBalance() 
-   { 
-      return balance; 
-   }
+	public String getClasse() {
+		return classe;
+	}
+
+	public void setClasse(String classe) {
+		this.classe = classe;
+	}
+
+	public int getNivel() {
+		return nivel;
+	}
+
+	public void setNivel(int nivel) {
+		this.nivel = nivel;
+	}
+
+	public double getVida() {
+		return vida;
+	}
+
+	public void setVida(double vida) {
+		this.vida = vida;
+	}
+
+	@Override
+	public String toString() {
+		return String.format("Personagem[nome=%s, classe=%s, nivel=%d, vida=%.1f]", nome, classe, nivel, vida);
+	}
 }

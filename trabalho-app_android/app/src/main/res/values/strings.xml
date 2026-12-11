@@ -1,6 +1,7 @@
 <resources>
     <string name="app_name">Trabalho</string>
-    <string name="title_activity_cinemark">Map</string>
-    <string name="title_activity_cinesystem">Map</string>
-    <string name="title_activity_cinespaco">Map</string>
+    <string name="titulo_cinemas">Cinemas da região</string>
+    <string name="titulo_favoritos">Meus favoritos</string>
+    <!-- %1$s = cinema name, %2$s = shopping mall -->
+    <string name="cinema_item">%1$s — %2$s</string>
 </resources>

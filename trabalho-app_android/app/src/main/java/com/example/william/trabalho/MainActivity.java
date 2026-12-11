@@ -1,9 +1,13 @@
 package com.example.william.trabalho;
 
+import android.content.Intent;
 import android.os.Bundle;
-import android.support.v7.app.AppCompatActivity;
-import android.widget.TextView;
+import android.widget.Button;
+import android.widget.LinearLayout;
 
+import androidx.appcompat.app.AppCompatActivity;
+
+/** Lists the cinemas; tapping one opens its location on the map. */
 public class MainActivity extends AppCompatActivity {
 
     @Override
@@ -11,19 +15,15 @@ public class MainActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
-        // Example of a call to a native method
-        TextView tv = (TextView) findViewById(R.id.sample_text);
-        tv.setText(stringFromJNI());
-    }
+        LinearLayout listaCinemas = findViewById(R.id.lista_cinemas);
+        for (Cinema cinema : Cinema.todos()) {
+            Button botao = new Button(this);
+            botao.setText(getString(R.string.cinema_item, cinema.getNome(), cinema.getLocalizacao()));
+            botao.setOnClickListener(v -> startActivity(MapActivity.intentPara(this, cinema)));
+            listaCinemas.addView(botao);
+        }
 
-    /**
-     * A native method that is implemented by the 'native-lib' native library,
-     * which is packaged with this application.
-     */
-    public native String stringFromJNI();
-
-    // Used to load the 'native-lib' library on application startup.
-    static {
-        System.loadLibrary("native-lib");
+        Button favoritos = findViewById(R.id.botao_favoritos);
+        favoritos.setOnClickListener(v -> startActivity(new Intent(this, FavoritosActivity.class)));
     }
 }
